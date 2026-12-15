@@ -31,3 +31,13 @@ def store_chunks(chunks,embeddings):
 
     print("Vector storage completed!")
     print("Total records stored:", collection.count())
+
+def search_chunks(query_embedding,n_results=3):
+
+    results=collection.query(
+        query_embeddings=[query_embedding],
+        n_results=n_results,
+        include=["documents","metadatas","distances"]
+    )
+
+    return results

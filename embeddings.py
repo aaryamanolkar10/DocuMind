@@ -11,3 +11,10 @@ def generate_embeddings(chunks):
     vectors=embedding_model.embed_documents(chunks_text)
 
     return vectors
+
+#embedding for user query
+def generate_query_embedding(query):
+
+    vector=embedding_model.embed_query(query)
+
+    return vector
