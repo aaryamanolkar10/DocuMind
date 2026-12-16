@@ -4,6 +4,8 @@ from llm import generate_answer
 
 def ask_question(question):
 
+    
+
     # Step 1: Generate query embedding
     query_embedding = generate_query_embedding(question)
 
@@ -21,11 +23,29 @@ def ask_question(question):
 
     return answer
 
+
 if __name__ == "__main__":
 
-    question = input("\nAsk your question: ")
+    print("\n===== RAG DOCUMENT ASSISTANT =====")
+    print("Ask questions about your document.")
+    print("Type 'exit' to quit.")
 
-    answer = ask_question(question)
+    while True:
 
-    print("\n========== RAG ANSWER ==========")
-    print(answer)
+        question = input("\nAsk your question: ").strip()
+
+        # Exit condition
+        if question.lower() in ["exit", "quit"]:
+            print("Thank you for using RAG Assistant!")
+            break
+
+        # Handle empty input
+        if not question:
+            print("Please enter a question.")
+            continue
+
+        # Generate answer
+        answer = ask_question(question)
+
+        print("\n========== RAG ANSWER ==========")
+        print(answer)
