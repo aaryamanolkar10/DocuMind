@@ -24,18 +24,27 @@ def reset_collection():
 
     print("Collection reset successfully!")
 #store chunks and embeddings
-def store_chunks(chunks,embeddings):
-    ids=[f"chunk-{i}" for i in range (len(chunks))]
 
-    documents=[chunk.page_content for chunk in chunks]
+import uuid
 
-    metadatas=[]
+def store_chunks(chunks, embeddings, document_id=None):
+    if document_id is None:
+        document_id = str(uuid.uuid4())
+
+    ids = [
+        f"{document_id}-chunk-{i}"
+        for i in range(len(chunks))
+    ]
+
+    documents = [chunk.page_content for chunk in chunks]
+
+    metadatas = []
 
     for chunk in chunks:
-        metadata={
-            key:value
-            for key,value in chunk.metadata.items()
-            if isinstance(value,(str,int,float,bool))
+        metadata = {
+            key: value
+            for key, value in chunk.metadata.items()
+            if isinstance(value, (str, int, float, bool))
         }
         metadatas.append(metadata)
 

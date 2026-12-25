@@ -21,3 +21,35 @@ chroma_db/
 # OS files
 .DS_Store
 Thumbs.db
+
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# ChromaDB
+chroma_db/
+
+# Uploaded and confidential documents
+data/
+uploads/
+*.pdf
+
+# React
+frontend/node_modules/
+frontend/dist/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
